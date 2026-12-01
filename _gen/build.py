@@ -1025,6 +1025,10 @@ def release(ver, date, tag, note, items, latest=False):
     return '<section class="rel" id="v%s"><div class="relhead"><h2>%s%s</h2><span class="reldate">%s</span></div><p class="sub">%s</p>%s<p><a href="https://github.com/daviddef/photoclinic-releases/releases/download/%s/PhotoClinic-%s-arm64.dmg">Download %s</a></p></section>' % (ver, ver, badge, date, note, items, tag, ver, ver)
 
 b = head("Versions", "What is new in each version", "Every release, newest first. The app tells you when an update is ready, so you never have to check.")
+b += release("1.1.14", "1 December 2026", "v1.1.14", "Type continue to carry on with an unfinished run.", ticks([
+  "<b>Continue or resume:</b> type it, or <i>carry on where i left off</i>, on the Plan screen. A card shows your last stopped or failed run, and <b>Run it again</b> asks before repeating that one job with the same settings.",
+  "<b>If a job is already running</b>, the card says so and shows how far it has got.",
+  "A run that cannot be repeated from there, such as an unzip, sends you to <b>Past runs</b>. A job cut off by quitting Photo Clinic may not be listed."]), latest=True)
 b += release("1.1.13", "1 December 2026", "v1.1.13", "Plan: say what you want in your own words. Plus fixes for unzipping Apple exports on a Synology NAS.", ticks([
   "<b>Plan is the new front screen.</b> Type what you want, or tap the pictures, and the steps appear, ready to preview and run. Steps you are not using are greyed out, or hidden with <b>Hide unused</b>. The older Workflow screen is still there.",
   "<b>Switches and figures by asking:</b> try <i>turn on the sync meter</i> or <i>how big is my photo library</i>.",
@@ -1033,7 +1037,7 @@ b += release("1.1.13", "1 December 2026", "v1.1.13", "Plan: say what you want in
   "<b>Names a network drive cannot show</b> (such as a <code>:</code>, or two names differing only by capitals) are renamed on the Synology NAS after unzipping, and still match Apple's lists. <b>Only fix file names</b> repairs files already unpacked.",
   "<b>Accented file names</b> stored in a different form are now recognised as unpacked.",
   "<b>Clearer progress for unzipping:</b> counts while zips are checked, and the Activity panel lists renames and highlights problems.",
-  "<b>Help behind every <i>i</i> button</b> for each step and setting, and Apple exports are no longer called Takeout in logs and past runs."]), latest=True)
+  "<b>Help behind every <i>i</i> button</b> for each step and setting, and Apple exports are no longer called Takeout in logs and past runs."]), latest=False)
 b += release("1.1.8", "30 November 2026", "v1.1.8", "Tidy leaves an Apple export's lists where they are.", ticks([
   "<b>Apple's CSV files stay put.</b> Tidy's option to move non-photo files no longer moves Photo Details, Albums or Memories lists, so the Apple export details step can still read them. Other CSV files are moved as before."]), latest=False)
 b += release("1.1.7", "30 November 2026", "v1.1.7", "Add and remove sources from the first workflow step.", ticks([
