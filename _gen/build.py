@@ -1025,11 +1025,15 @@ def release(ver, date, tag, note, items, latest=False):
     return '<section class="rel" id="v%s"><div class="relhead"><h2>%s%s</h2><span class="reldate">%s</span></div><p class="sub">%s</p>%s<p><a href="https://github.com/daviddef/photoclinic-releases/releases/download/%s/PhotoClinic-%s-arm64.dmg">Download %s</a></p></section>' % (ver, ver, badge, date, note, items, tag, ver, ver)
 
 b = head("Versions", "What is new in each version", "Every release, newest first. The app tells you when an update is ready, so you never have to check.")
+b += release("1.1.16", "2 December 2026", "v1.1.16", "Lumen: Home tiles and result tiles restyled.", ticks([
+  "<b>Home tiles in Lumen:</b> flat cards instead of bright blocks, with each picture in a small badge tinted with the tile's own colour. The picture no longer bobs, a short stripe at the top stretches across when you point at a tile, and tiles in a row are the same height.",
+  "<b>Result tiles in Lumen:</b> the count boxes on Health and on results screens are flat, with a short stripe on top and plain labels.",
+  "Playful is unchanged."]), latest=True)
 b += release("1.1.15", "1 December 2026", "v1.1.15", "Lumen: a second look, with movement, that you can choose from the menu.", ticks([
   "<b>Two looks:</b> open the menu and choose <b>Look</b>. <b>Playful</b> stays the default; <b>Lumen</b> has plain surfaces, one blue for main buttons and a colour for each step.",
   "<b>Plan in Lumen:</b> your choices sit above the box, each step's switch sits above its card, and examples type themselves into the empty box.",
   "<b>Movement:</b> screens slide, steps rise into place, and a faint world of small blocks builds and breaks up behind the screen while a job runs.",
-  "Home, Tools and Health take the new header and buttons but keep their coloured tiles and icons. With <b>Reduce motion</b> on in macOS, the movement is off."]), latest=True)
+  "Home, Tools and Health take the new header and buttons but keep their coloured tiles and icons. With <b>Reduce motion</b> on in macOS, the movement is off."]), latest=False)
 b += release("1.1.14", "1 December 2026", "v1.1.14", "Type continue to carry on with an unfinished run.", ticks([
   "<b>Continue or resume:</b> type it, or <i>carry on where i left off</i>, on the Plan screen. A card shows your last stopped or failed run, and <b>Run it again</b> asks before repeating that one job with the same settings.",
   "<b>If a job is already running</b>, the card says so and shows how far it has got.",
