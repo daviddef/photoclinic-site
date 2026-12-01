@@ -1025,10 +1025,15 @@ def release(ver, date, tag, note, items, latest=False):
     return '<section class="rel" id="v%s"><div class="relhead"><h2>%s%s</h2><span class="reldate">%s</span></div><p class="sub">%s</p>%s<p><a href="https://github.com/daviddef/photoclinic-releases/releases/download/%s/PhotoClinic-%s-arm64.dmg">Download %s</a></p></section>' % (ver, ver, badge, date, note, items, tag, ver, ver)
 
 b = head("Versions", "What is new in each version", "Every release, newest first. The app tells you when an update is ready, so you never have to check.")
+b += release("1.1.15", "1 December 2026", "v1.1.15", "Lumen: a second look, with movement, that you can choose from the menu.", ticks([
+  "<b>Two looks:</b> open the menu and choose <b>Look</b>. <b>Playful</b> stays the default; <b>Lumen</b> has plain surfaces, one blue for main buttons and a colour for each step.",
+  "<b>Plan in Lumen:</b> your choices sit above the box, each step's switch sits above its card, and examples type themselves into the empty box.",
+  "<b>Movement:</b> screens slide, steps rise into place, and a faint world of small blocks builds and breaks up behind the screen while a job runs.",
+  "Home, Tools and Health take the new header and buttons but keep their coloured tiles and icons. With <b>Reduce motion</b> on in macOS, the movement is off."]), latest=True)
 b += release("1.1.14", "1 December 2026", "v1.1.14", "Type continue to carry on with an unfinished run.", ticks([
   "<b>Continue or resume:</b> type it, or <i>carry on where i left off</i>, on the Plan screen. A card shows your last stopped or failed run, and <b>Run it again</b> asks before repeating that one job with the same settings.",
   "<b>If a job is already running</b>, the card says so and shows how far it has got.",
-  "A run that cannot be repeated from there, such as an unzip, sends you to <b>Past runs</b>. A job cut off by quitting Photo Clinic may not be listed."]), latest=True)
+  "A run that cannot be repeated from there, such as an unzip, sends you to <b>Past runs</b>. A job cut off by quitting Photo Clinic may not be listed."]), latest=False)
 b += release("1.1.13", "1 December 2026", "v1.1.13", "Plan: say what you want in your own words. Plus fixes for unzipping Apple exports on a Synology NAS.", ticks([
   "<b>Plan is the new front screen.</b> Type what you want, or tap the pictures, and the steps appear, ready to preview and run. Steps you are not using are greyed out, or hidden with <b>Hide unused</b>. The older Workflow screen is still there.",
   "<b>Switches and figures by asking:</b> try <i>turn on the sync meter</i> or <i>how big is my photo library</i>.",
