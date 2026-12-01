@@ -1,130 +1,138 @@
 {
 "": {
-"date": "2026-10-26",
-"hash": "9c1f2802e07b2af1f8df9bb5169c1b71c86381d0"
+"date": "2026-11-11",
+"hash": "6f9dd4e57c05b0709bf0f6ff3c62559eb364d56d"
 },
 "about.html": {
-"date": "2026-10-26",
-"hash": "c5ec70f406ba06a73bf03edf8a55c414d57a8db1"
+"date": "2026-11-11",
+"hash": "04e505f6e7b619f33335501d9ff2839de3897276"
 },
 "apple-photos-cannot-import-and-duplicate-messages.html": {
-"date": "2026-10-26",
-"hash": "f9bd5bbbceff9fb4b33e3060b326675e3b0b3766"
+"date": "2026-11-11",
+"hash": "5ff0da747dcabfa753b931ae5ea997bc639d59bd"
 },
 "apple-photos.html": {
-"date": "2026-10-26",
-"hash": "fb7da6206bf46adb49dfab78ae685fa1ebe68ceb"
+"date": "2026-11-11",
+"hash": "583a8e5ef24c62531bb31e7f8972c050df991f60"
+},
+"buy.html": {
+"date": "2026-11-11",
+"hash": "59ad65beb50b28b0210f4ac4d2a5994dd78d9237"
 },
 "contact.html": {
-"date": "2026-10-26",
-"hash": "df87930935b211a8f0e69e35d3ac113b8cbf3580"
+"date": "2026-11-11",
+"hash": "92bbc274edfc86ca91d2e711aafffc60bdd08e58"
 },
 "copy-icloud-drive-to-external-drive-mac.html": {
-"date": "2026-10-26",
-"hash": "2f09a080f8ced9fd21b85bce75aa521fd488d3d3"
+"date": "2026-11-11",
+"hash": "03bc9dc6a037d48ebfd2f6359363d2e02b2cb2d6"
 },
 "download-google-drive-folder-mac.html": {
-"date": "2026-10-26",
-"hash": "a713e62ed0c877574ed3f1ddcd0a4afd1a8652a2"
+"date": "2026-11-11",
+"hash": "5370a77d522a36f9980d0648eeb9d07d8939693b"
 },
 "editorial-policy.html": {
-"date": "2026-10-26",
-"hash": "8b58c51c92fa765c82874b04e7385844e1c70ac1"
+"date": "2026-11-11",
+"hash": "ef1d9ac871dfe127a17b4339ea0a5da85d3a46b8"
+},
+"features.html": {
+"date": "2026-11-11",
+"hash": "fe45cf6ddbeecd80ac4150490e0e40c77a6adc64"
 },
 "find-damaged-photos-mac.html": {
-"date": "2026-10-26",
-"hash": "4962ef3102710f223d5d6abaf3ab7014c6f57e32"
+"date": "2026-11-11",
+"hash": "2b6f9cc13c303c79ed4aaf564de4ab1d62c91f8d"
 },
 "find-duplicate-photos-mac.html": {
-"date": "2026-10-26",
-"hash": "b5352a0afed1f0474c0013312333d79b73f2c2f3"
+"date": "2026-11-11",
+"hash": "3273977365813b60c9c6064e777f24879566ed61"
 },
 "fix-takeout.html": {
-"date": "2026-10-26",
-"hash": "465b5292a9bb15d80f54f17a18a430f3e798f443"
+"date": "2026-11-11",
+"hash": "4d35467722ccd6e631015c9c1e607e64979e48de"
 },
 "google-takeout-dates-wrong.html": {
-"date": "2026-10-26",
-"hash": "9feef6ad3db74f6746db5cd15c2d483f56b2e282"
+"date": "2026-11-11",
+"hash": "a307a671f546cf670e37b95d42ca89d6792db442"
 },
 "google-takeout-json-files.html": {
-"date": "2026-10-26",
-"hash": "986aa22c46021cdffe2aea1d7cb8157c5e4b9a56"
+"date": "2026-11-11",
+"hash": "2cf872db687fea09606ad3883f1fce9569b63f25"
 },
 "guides.html": {
-"date": "2026-10-26",
-"hash": "1921a51e59c7c80f545d6e643683804a656591b3"
+"date": "2026-11-11",
+"hash": "823522ec8dd2b26f040c27e124688a389948c71f"
 },
 "how-to-fix-google-takeout-metadata-mac.html": {
-"date": "2026-10-26",
-"hash": "0d2a595ece338ec0f5d64a3dba7d42416417a27e"
+"date": "2026-11-11",
+"hash": "7a9978d0841687566329ed9a2521680571f7fd41"
 },
 "how-to-tell-if-photos-are-duplicates.html": {
-"date": "2026-10-26",
-"hash": "6b73a94fddcd4e90d766d4dced139ba8516198ec"
+"date": "2026-11-11",
+"hash": "49002df898ff471a20eb8cc479701b23d18460b0"
 },
 "icloud-photos-stuck-syncing.html": {
-"date": "2026-10-26",
-"hash": "90ca82356d761fcf8af040265dba2b7f1da7e91a"
+"date": "2026-11-11",
+"hash": "0042826d24f9258308f49761c73e84e5f92ec00c"
 },
 "monitor.html": {
-"date": "2026-10-26",
-"hash": "f53f6fd918457878c38b32d602693cfc4c53db93"
+"date": "2026-11-11",
+"hash": "e87aad10a89b9046a3ad7229973a583aadb5275b"
 },
 "move-google-photos-to-apple-photos.html": {
-"date": "2026-10-26",
-"hash": "7879245d2a32875e1878ef1556ab6d1497fe8f9c"
+"date": "2026-11-11",
+"hash": "cb96a368025ee1fd89963ffb46c2978f6e734b26"
 },
 "old-libraries.html": {
-"date": "2026-11-04",
-"hash": "12969d9a5a985a679e200d48ca2df5075d0ab1aa"
+"date": "2026-11-11",
+"hash": "4739d6e03bee19efcc3627b8e78c4cb71c56df07"
 },
 "organise-photos-by-date-mac.html": {
-"date": "2026-11-04",
-"hash": "cb7953ebf376669e6ca273b4da3ba0c89b976ff9"
+"date": "2026-11-11",
+"hash": "80e63ed762da29d140361d81f284a4ad27794de7"
 },
 "photo-dates-and-time-zones-explained.html": {
-"date": "2026-10-26",
-"hash": "ca3265bda3518b1bef73b2defa2b0440bff76071"
+"date": "2026-11-11",
+"hash": "7b60828ff2a554e61b0cb93c130e50108d214094"
 },
 "photos-not-in-apple-photos.html": {
-"date": "2026-10-26",
-"hash": "68db50ee3f1ec7a4391503a8e3a95cb01433bc8b"
+"date": "2026-11-11",
+"hash": "31a1bacd5eed021569fbab245cb030ceec9f93b7"
 },
 "privacy.html": {
-"date": "2026-10-26",
-"hash": "d002570fbb4c891a0ed071175d5c86627b34b17b"
+"date": "2026-11-11",
+"hash": "f514b56a7653dce344c78f90032051f366d25fab"
 },
 "problems.html": {
-"date": "2026-10-26",
-"hash": "42b98bad9c0de7f6de194331171f4c1fbea46711"
+"date": "2026-11-11",
+"hash": "2ad6433ffbe1908f237fc32b494833e43f93e781"
 },
 "safety.html": {
-"date": "2026-11-04",
-"hash": "0a9a44b59d7c1b097e9da1caf5e5772203646a5d"
+"date": "2026-11-11",
+"hash": "73b41987ea1a7bd398fb4790012eaab4fa0953be"
 },
 "story.html": {
-"date": "2026-10-26",
-"hash": "285f54b0992ddc4e3160fd8ff5f079676a0c754a"
+"date": "2026-11-11",
+"hash": "dcbacddd4367a35616d49903553c467741770492"
 },
 "tidy.html": {
-"date": "2026-10-26",
-"hash": "2fec00f4c9cc0ce80f3d9119e48dde89fe80dfd2"
+"date": "2026-11-11",
+"hash": "5b9ba3a085c9f8633249c1b2dd11b342116da6f2"
 },
 "tools.html": {
-"date": "2026-11-04",
-"hash": "12e040f10b2e58a8d3eec082a693875cc63e439d"
+"date": "2026-11-11",
+"hash": "c98b39d5c8976717136d3737ad9ab0198c5fe2ca"
 },
 "versions.html": {
-"date": "2026-11-10",
-"hash": "c26e9794b438487e3a67744abe2fd8c1f43d3e00"
+"date": "2026-12-01",
+"hash": "db0d48f1dc4d6bee5093baf036cecdb9b45ec233"
 },
 "whats-in-a-google-takeout-and-how-to-check-it.html": {
-"date": "2026-10-26",
-"hash": "d94df2c36d33b85e34aeb897d86decdaa8bbd82b"
+"date": "2026-11-11",
+"hash": "45606286b37a8f3bbb6fd9d490a31b5c7c41be45"
 },
 "why-icloud-drive-copy-sizes-do-not-match.html": {
-"date": "2026-10-26",
-"hash": "cc49e57ba413b312395eceddb8b8db3748cc07f8"
+"date": "2026-11-11",
+"hash": "a73248d755ecbfb0e142922fc17ebffcd45ffe05"
 }
 }

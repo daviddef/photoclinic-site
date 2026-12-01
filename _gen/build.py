@@ -1,7 +1,7 @@
 import html, pathlib
 OUT = pathlib.Path(__file__).resolve().parent.parent
 DL = "https://github.com/daviddef/photoclinic-releases/releases/latest/download/PhotoClinic-arm64.dmg"   # a fixed-name copy of the newest dmg: the click starts the download
-NAV = [("story.html", "Our story"), ("tools.html", "All tools"), ("guides.html", "Guides"), ("copy-icloud-drive-to-external-drive-mac.html", "Copy from the cloud"), ("fix-takeout.html", "Google Takeout"), ("monitor.html", "Monitor"), ("problems.html", "Find problems"), ("tidy.html", "Duplicates &amp; tidy"), ("old-libraries.html", "Old libraries"), ("apple-photos.html", "Apple Photos"), ("safety.html", "Safety")]
+NAV = [("features.html", "Features"), ("guides.html", "Guides"), ("story.html", "Our story"), ("safety.html", "Safety"), ("buy.html", "Buy")]
 
 CSS = """:root{--bg:#fbfaff;--card:#fff;--ink:#1b1830;--mute:#5f5b78;--line:#e3e0f2;--soft:#f1eefe;--acc:#5b3df5;--acc2:#e23fa0;--ok:#15803d}
 @media (prefers-color-scheme:dark){:root{--bg:#14121f;--card:#1e1b2e;--ink:#f3f1ff;--mute:#a9a5c4;--line:#322e4a;--soft:#25213a;--acc:#8b74ff;--acc2:#ff6fbd;--ok:#4ade80}}
@@ -15,6 +15,7 @@ nav div{max-width:920px;margin:0 auto;padding:10px 20px;display:flex;gap:6px 18p
 nav b{margin-right:auto;font-size:17px}
 nav a{text-decoration:none;color:var(--ink);font-weight:600}
 nav a:hover,nav a[aria-current]{color:var(--acc)}
+nav a[href="buy.html"]{background:var(--acc);color:#fff;padding:6px 18px;border-radius:999px}nav a[href="buy.html"]:hover{color:#fff;filter:brightness(1.1)}
 h1{font-size:clamp(32px,6vw,48px);line-height:1.12;margin:0 0 14px}
 h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
 h2{font-size:26px;line-height:1.2;margin:48px 0 6px}
@@ -73,7 +74,7 @@ def nav(cur):
     return '<nav><div><b><a href="index.html" style="text-decoration:none;color:inherit">Photo Clinic</a></b>%s</div></nav>' % items
 
 SITE = "https://photoclinic.org/"
-JSONLD = '''<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Photo Clinic","applicationCategory":"MultimediaApplication","operatingSystem":"macOS","description":"A free Mac app that restores the dates, places and captions in a Google Takeout, copies iCloud Drive and Google Drive to your own drive, finds duplicates and damaged photos, shows which photos are not in Apple Photos yet, rescues old iPhoto and Aperture libraries, and explains what Apple Photos and iCloud are doing.","featureList":["Restore dates, places and captions from Google Takeout","Copy iCloud Drive to an external drive, slowly and safely, and fill the gaps in an earlier copy","Download a Google Drive folder, or Takeout files from an email, to your Mac","Find exact duplicates and look-alike photos","Find damaged or unreadable photos and rescue the good ones","Show which photos are not in Apple Photos yet","Send photos to Apple Photos in careful batches","Check Apple Photos and iCloud sync, and explain the errors","Rescue photos from old iPhoto and Aperture libraries","Convert old videos to MP4"],"url":"https://photoclinic.org/","downloadUrl":"https://github.com/daviddef/photoclinic-releases/releases/latest/download/PhotoClinic-arm64.dmg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT"}</script>'''
+JSONLD = '''<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Photo Clinic","applicationCategory":"MultimediaApplication","operatingSystem":"macOS","description":"A Mac app that restores the dates, places and captions in a Google Takeout, copies iCloud Drive and Google Drive to your own drive, finds duplicates and damaged photos, shows which photos are not in Apple Photos yet, rescues old iPhoto and Aperture libraries, and explains what Apple Photos and iCloud are doing.","featureList":["Restore dates, places and captions from Google Takeout","Copy iCloud Drive to an external drive, slowly and safely, and fill the gaps in an earlier copy","Download a Google Drive folder, or Takeout files from an email, to your Mac","Find exact duplicates and look-alike photos","Find damaged or unreadable photos and rescue the good ones","Show which photos are not in Apple Photos yet","Send photos to Apple Photos in careful batches","Check Apple Photos and iCloud sync, and explain the errors","Rescue photos from old iPhoto and Aperture libraries","Convert old videos to MP4"],"url":"https://photoclinic.org/","downloadUrl":"https://github.com/daviddef/photoclinic-releases/releases/latest/download/PhotoClinic-arm64.dmg","offers":{"@type":"Offer","price":"19.99","priceCurrency":"USD"}}</script>'''
 
 
 EXTRA = {
@@ -181,7 +182,7 @@ EXTRA = {
 def page(fname, title, desc, body, cur=None, ld=""):
     if fname in EXTRA:
         body = body.replace('<div class="cta">', EXTRA[fname] + '<div class="cta">', 1)
-    t = "Photo Clinic: free Mac app for Google Takeout, iCloud Drive and Apple Photos" if fname == "index.html" else "%s - Photo Clinic" % title
+    t = "Photo Clinic: Mac app for Google Takeout and Apple Photos" if fname == "index.html" else "%s - Photo Clinic" % title
     doc = """<!doctype html>
 <html lang="en">
 <head>
@@ -208,7 +209,7 @@ def page(fname, title, desc, body, cur=None, ld=""):
 <main>
 %s
 <footer>
-<p>Photo Clinic is free to use, under the MIT licence. It is an independent project and is not affiliated with Google or Apple. Google, Google Photos, Apple, iCloud, iPhone and macOS are trademarks of their owners.</p>
+<p>Photo Clinic is free to try, then a one-time US$19.99 licence. It is an independent project and is not affiliated with Google or Apple. Google, Google Photos, Apple, iCloud, iPhone and macOS are trademarks of their owners.</p>
 <p><a href="%s">Download</a> &middot; <a href="guides.html">Guides</a> &middot; <a href="about.html">About</a> &middot; <a href="contact.html">Contact</a> &middot; <a href="editorial-policy.html">How we write</a> &middot; <a href="versions.html">Release notes</a> &middot; <a href="safety.html">Safety</a> &middot; <a href="privacy.html">Privacy</a></p>
 <p class="gcstats" id="gcstats" hidden></p>
 <script>
@@ -261,140 +262,248 @@ def cta():
     return '<div class="cta"><h2>Look at your library for free</h2><p class="sub">Download it, point it at your photos, and read the preview. That costs nothing and changes nothing.</p><a class="btn" href="%s">Download for Mac</a><p class="note">Free &middot; Apple silicon Macs &middot; signed and checked by Apple</p></div>' % DL
 
 # ---------------------------------------------------------------- home
-home = """<section class="hero">
-<div>
-<p class="kicker">A free Mac app, from people who got stuck</p>
-<h1>Photos is hard. <span>Leaving Google Photos is harder.</span></h1>
-<p class="lead">We tried to move a big photo library. Dates came out wrong, places went missing, duplicates piled up, and Apple Photos stalled without saying why. So we worked out what was going on, and built the tool we wished we had. It is free.</p>
-<a class="btn" href="%s">Download for Mac</a>
-<p class="note">Free &middot; 66&nbsp;MB &middot; Apple silicon Macs &middot; signed and checked by Apple &middot; your photos never leave your Mac</p>
-</div>
-<figure><img class="shot" src="img/home.jpg" width="1185" height="1515" alt="The Photo Clinic home screen: what do you have, then six jobs"><figcaption>The home screen: start here, or pick a job.</figcaption></figure>
-</section>
+HOME_CSS = """
+main:has(>.homewide){max-width:1120px}
+.homewide{display:none}
+.h2x{font-size:clamp(28px,4vw,40px);line-height:1.12;margin:72px 0 8px;letter-spacing:-.02em;text-wrap:balance}
+.sub2{color:var(--mute);font-size:18px;max-width:46rem;margin:0 0 22px}
+.hero2{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding:54px 0 12px}
+.hero2 h1{font-size:clamp(38px,5.6vw,62px);line-height:1.04;letter-spacing:-.03em;margin:6px 0 16px;text-wrap:balance}
+.hero2 h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero2 .lead{font-size:20px;color:var(--mute);margin:0 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn2{display:inline-block;padding:14px 24px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink);font-weight:800;font-size:17px;text-decoration:none;background:var(--card)}
+.btn2:hover{border-color:var(--acc);color:var(--acc)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;color:var(--mute);font-size:14.5px}
+.facts li:before{content:"\\2713";color:var(--ok);font-weight:900;margin-right:6px}
+.stack{position:relative}
+.stack .shot{box-shadow:0 24px 60px rgba(60,40,140,.28)}
+.float{position:absolute;left:-26px;bottom:34px;width:min(78%,330px);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 14px 40px rgba(40,20,120,.28);font-size:13.5px;line-height:1.4}
+.float b{display:block;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
+.float s{color:var(--mute)}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:34px 0 0}
+.strip div{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.strip b{display:block;font-size:22px;letter-spacing:-.01em}
+.strip span{color:var(--mute);font-size:14.5px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:18px}
+.keys a{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;min-height:210px;text-decoration:none;color:var(--ink);transition:transform .18s,border-color .18s,box-shadow .18s}
+.keys a:hover{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 16px 40px rgba(91,61,245,.16)}
+.keys i{font-style:normal;font-size:30px;width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:var(--soft);margin-bottom:8px}
+.keys b{font-size:21px;line-height:1.2;letter-spacing:-.01em}
+.keys span{color:var(--mute);font-size:16px;line-height:1.4}
+.keys em{font-style:normal;font-weight:800;color:var(--acc);margin-top:auto;padding-top:10px}
+.morel{margin:18px 0 0}.morel a{text-decoration:none}
+.exp{margin-top:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.tabs button{font:inherit;font-weight:800;font-size:15.5px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;border-color:transparent}
+.tabs button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.pane{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px}
+.js .pane[hidden]{display:none}
+.pane h3{font-size:26px;line-height:1.15;margin:0 0 8px;letter-spacing:-.01em;text-wrap:balance}
+.pane p{margin:0 0 12px;color:var(--mute)}
+.pane ul{margin:0 0 14px;padding:0;list-style:none}
+.pane li{padding:7px 0 7px 26px;position:relative;border-top:1px solid var(--line);font-size:16px}
+.pane li:before{content:"";position:absolute;left:2px;top:15px;width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.pane figure{margin:0}
+.pane .more{font-weight:800;text-decoration:none}
+.ba{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px;display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center}
+.ba h3{font-size:26px;margin:0 0 8px;letter-spacing:-.01em}
+.ba p{color:var(--mute);margin:0 0 14px}
+.tog{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.tog button{font:inherit;font-weight:800;padding:10px 20px;border:0;background:var(--card);color:var(--ink);cursor:pointer}
+.tog button[aria-pressed=true]{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff}
+.file{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg)}
+.file header{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:800}
+.file header i{font-style:normal;font-size:22px}
+.file header small{margin-left:auto;font-weight:600;color:var(--mute)}
+.row{display:grid;grid-template-columns:120px 1fr;gap:10px;padding:11px 16px;border-top:1px solid var(--line);font-size:15.5px;align-items:baseline}
+.row:first-of-type{border-top:0}
+.row span{color:var(--mute);font-size:13.5px;letter-spacing:.05em;text-transform:uppercase;font-weight:700}
+.row em{font-style:normal;transition:opacity .35s}
+.row .was{color:var(--bad,#c2410c)}
+.row .now{color:var(--ok);font-weight:700}
+.after .row .was{display:none}.before .row .now{display:none}
+.cap{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.cap a{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+.cap a:hover{transform:translateY(-2px);border-color:var(--acc)}
+.cap b{display:block;font-size:16.5px;margin:2px 0 3px}
+.cap span{color:var(--mute);font-size:14.5px;line-height:1.4;display:block}
+.cap i{font-style:normal;font-size:22px}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px}
+.plan.hot{border:2px solid var(--acc);box-shadow:0 18px 50px rgba(91,61,245,.18)}
+.plan h3{margin:0 0 4px;font-size:20px}
+.plan .big{font-size:44px;font-weight:900;letter-spacing:-.03em;line-height:1.1;margin:4px 0 10px}
+.plan .big small{font-size:16px;font-weight:600;color:var(--mute);letter-spacing:0}
+.plan ul{margin:0 0 18px;padding:0;list-style:none}
+.plan li{padding:5px 0 5px 24px;position:relative}
+.plan li:before{content:"\\2713";position:absolute;left:0;color:var(--ok);font-weight:900}
+.safe4{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.safe4 div{border-top:3px solid var(--acc);padding:12px 2px 0}
+.safe4 b{display:block;font-size:18px;margin-bottom:4px}
+.safe4 span{color:var(--mute);font-size:15.5px}
+@media (max-width:860px){.hero2,.pane,.ba,.price{grid-template-columns:1fr}.float{position:static;width:100%;margin-top:12px}.pane{padding:20px}.row{grid-template-columns:96px 1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+"""
 
-<h2 id="what-it-does">What Photo Clinic does</h2>
-<p class="sub">One free Mac app, in plain words. Every job starts with a preview that changes nothing. Pick what you need:</p>
-<div class="toc">
-<a href="#fix-google-takeout">Fix Google Takeout</a><a href="#copy-icloud-drive">Copy iCloud Drive</a><a href="#google-drive">Google Drive</a><a href="#not-in-photos">Not in Photos yet</a><a href="#duplicates">Duplicates</a><a href="#damaged">Damaged photos</a><a href="#organise">Organise</a><a href="#scan">One scan</a><a href="#send-to-photos">Apple Photos</a><a href="#watch">Watch iCloud</a><a href="#old-libraries">Old libraries</a><a href="#videos">Old videos</a><a href="#safe">Safe and private</a>
-</div>
-<div class="feats">
+def _pane(i, h, lead, items, img, alt, more):
+    return '<div class="pane" role="tabpanel" id="p%d" aria-labelledby="t%d"%s><div><h3>%s</h3><p>%s</p><ul>%s</ul>%s</div>%s</div>' % (i, i, "" if i == 0 else " hidden", h, lead, "".join("<li>%s</li>" % x for x in items), more, figure(img, alt, "", lazy=(i != 0)))
 
-<section class="feat" id="fix-google-takeout">
-<h3>Fix Google Takeout photos: put back the real dates, places and captions</h3>
-<p>When you export from Google Photos, the dates, places and captions come out in separate <code>.json</code> files and the photos themselves arrive bare, often showing the day you downloaded them. Photo Clinic reads those files and writes everything back into the pictures, across as many zip files as Google gave you.</p>
-<ul><li>Dates in the right local time, places, captions, people and favourites.</li><li>Live Photos paired again, hidden videos taken out of Motion Photos, edited copies matched to their originals.</li><li>Photos with no date get one worked out from the file name, the folder or the photos next to them, and each guess is labelled.</li></ul>
-<a class="more" href="fix-takeout.html">How the Takeout fix works &rarr;</a></section>
+_TABS = [
+ ("Check", "One scan tells you what is wrong, and what to do first",
+  "Point it at your folders, a Takeout or your Photos library. It reads everything, gives a health score out of 100, and writes a plan in plain words.",
+  ["A score out of 100, then a plan: what would be fixed, what is duplicated, what is damaged, which videos will not play", "Every line has <b>Show me</b> and <b>Do it now</b>, then <b>Check again</b> to prove it worked", "Reads the hidden Photos and iCloud messages and explains each in plain words, with steps to try", "<b>Start here</b> asks what you have and builds the steps in order"],
+  "tab-check.jpg", "The Check tab: a score out of 100 and a plan", '<a class="more" href="tools.html#check">The Check tab &rarr;</a>'),
+ ("Fix", "Put the real dates, places and captions back",
+  "Google Takeout leaves the date, place and caption in separate .json files and sends the photo bare. Photo Clinic matches them up and writes everything back.",
+  ["Matches every photo to its .json, even across many zips and cut-off or numbered names", "Writes date (in local time, with the right offset), place, caption, people and favourites into the photo", "Pairs Live Photos with their video and keeps album names; handles Google's edited copies", "Photos with no date get one worked out from the file name or folder, and every guess is labelled", "Five styles from <b>Safest</b> to <b>I like risk</b>, offline place names, and time-zone correction"],
+  "easy-fix.jpg", "The Fix screen: pick a style, then Preview", '<a class="more" href="fix-takeout.html">How the Takeout fix works &rarr;</a>'),
+ ("Move", "Get everything to the right place, and into Apple Photos",
+  "Pull your photos from the cloud, put the pile in order, and send it to Apple Photos in a way it can cope with.",
+  ["Copy iCloud Drive to your own drive, one file at a time, even files only in iCloud; it carries on after a sleep or restart", "Download a Google Drive folder, or every link in a Takeout email, with a checklist", "Unzip Takeout on a Synology NAS without pulling it across your network, and check each zip before it is removed", "Show which photos are <b>not in Apple Photos yet</b> before you import, including iCloud-only pictures", "Send to Apple Photos oldest first in careful batches, Live Photos kept together, folders turned into albums", "Organise folders, zips and old libraries into one library filed by year and month"],
+  "move-result.jpg", "The result card after a Move job", '<a class="more" href="apple-photos.html">Moving into Apple Photos &rarr;</a>'),
+ ("Tidy", "Clear duplicates and leftovers, and make old videos play",
+  "Everything is found by content, shown to you, and moved aside rather than deleted.",
+  ["Exact copies found by content, not name, and moved to a spare folder", "Look-alikes and the same picture saved in different formats, side by side with a suggested keeper", "Tidy leftovers in a safe order: file extensions, Google's extra .json files, junk and caches, names, empty folders", "Move non-photo files into their own <code>_other_files</code> folder", "Convert AVI, MPG, WMV, MTS and 3GP to MP4, without re-encoding when it can"],
+  "tidy-result.jpg", "The result card after a Tidy job", '<a class="more" href="tidy.html">Duplicates and tidy-up &rarr;</a>'),
+ ("Rescue", "Get photos back from damaged files, failing drives and old libraries",
+  "For the pictures you thought were gone.",
+  ["Finds photos that stopped short, empty files and zips that did not finish, with the reason for each", "Copies what still reads from a failing drive, gently, and tries the stuck files last", "Reads old iPhoto and Aperture libraries so albums, events, keywords and ratings come out with the pictures", "Compares two places or two libraries and shows how alike they are, then clears what is identical"],
+  "tool-damaged.jpg", "Damaged files found, with the reason for each", '<a class="more" href="old-libraries.html">Old libraries &rarr;</a> &middot; <a class="more" href="find-damaged-photos-mac.html">Damaged photos &rarr;</a>'),
+ ("Watch", "See what Apple Photos and iCloud are really doing",
+  "Photos will not tell you why it has stopped. Photo Clinic reads what it keeps to itself.",
+  ["A reading of how your library is doing every 15 minutes", "A live meter of upload speed and what is still waiting", "Known Photos problems recognised and explained, with fixes to try", "A gentle keep-alive, and Apple's own status one click away"],
+  "photos-health.jpg", "Photos Health: sync status over time", '<a class="more" href="monitor.html">Monitor Photos and iCloud &rarr;</a>'),
+]
 
-<section class="feat" id="copy-icloud-drive">
-<h3>Copy iCloud Drive to an external drive, even when the files are only in iCloud</h3>
-<p>Big iCloud Drive folders do not copy well in Finder: files that are not downloaded fail, and you cannot tell what is missing. Photo Clinic copies slowly and carefully, one file at a time. It asks iCloud to send each file, copies it, checks it, then frees the space on your Mac again.</p>
-<ul><li><b>Carries on where it stopped</b> after a restart, a sleep or a closed lid.</li><li><b>Compares with an earlier copy</b> and shows exactly which files are missing or cut short, folder by folder, then copies only those gaps.</li><li>Shows the speed, the time left, and every file as it goes, with a link to the copied file.</li><li>Groups any problems by cause, in plain words, with what to do about each.</li></ul>
-<a class="more" href="copy-icloud-drive-to-external-drive-mac.html">How to copy iCloud Drive to an external drive &rarr;</a></section>
+_CAPS = [
+ ("&#128197;", "Real dates from Takeout", "Writes the date, in local time, back into every photo.", "fix-takeout.html"),
+ ("&#128205;", "Places and captions", "Location, caption, people and favourites restored.", "fix-takeout.html"),
+ ("&#127744;", "Live Photos paired", "Photo and video joined again; Motion Photos tidied.", "fix-takeout.html"),
+ ("&#128269;", "Dates from file names", "Worked out from names and folders, labelled as guesses.", "fix-takeout.html"),
+ ("&#9729;", "Copy iCloud Drive", "One file at a time, even if only in iCloud. Resumes.", "copy-icloud-drive-to-external-drive-mac.html"),
+ ("&#128193;", "Google Drive download", "Your folders, or every link in a Takeout email.", "download-google-drive-folder-mac.html"),
+ ("&#128230;", "Unzip on your NAS", "On a Synology, checked per zip, without the network.", "tools.html"),
+ ("&#127822;", "Not in Apple Photos yet", "Compare a folder with your library before you import.", "photos-not-in-apple-photos.html"),
+ ("&#128228;", "Send to Apple Photos", "Careful batches, oldest first, albums kept.", "apple-photos.html"),
+ ("&#128451;", "One dated library", "Folders, zips and old libraries merged by year and month.", "organise-photos-by-date-mac.html"),
+ ("&#128101;", "Exact duplicates", "Found by content and moved aside, never deleted.", "find-duplicate-photos-mac.html"),
+ ("&#128444;", "Look-alikes", "Same picture, other size or edit, side by side.", "tidy.html"),
+ ("&#129529;", "Tidy leftovers", "Junk, empty folders, extra .json, odd names.", "tidy.html"),
+ ("&#127909;", "Old videos to MP4", "AVI, MPG, WMV, MTS, 3GP, without re-encoding if possible.", "tools.html"),
+ ("&#128680;", "Damaged photos", "Cut short, empty or unreadable, with the reason.", "find-damaged-photos-mac.html"),
+ ("&#128190;", "Failing drives", "Copies what still reads and leaves stuck files for last.", "find-damaged-photos-mac.html"),
+ ("&#128247;", "iPhoto and Aperture", "Albums, keywords and ratings come out too.", "old-libraries.html"),
+ ("&#128154;", "Photos and iCloud monitor", "Every 15 minutes, with the hidden messages explained.", "monitor.html"),
+ ("&#128221;", "Check and a plan", "A score out of 100, then steps with Do it now.", "tools.html"),
+ ("&#8617;", "Undo and history", "Past runs list what changed and how to put it back.", "safety.html"),
+]
 
-<section class="feat" id="google-drive">
-<h3>Download a Google Drive folder, or your Takeout files from an email, to your Mac</h3>
-<p>Sign in with your own Google account, choose your own folders, and Photo Clinic copies them to the drive you choose. It can only read your Drive, never change it, and it carries on after any stop. Got an email with &ldquo;View 1 of 43 in Drive&rdquo; links? Paste the email and Photo Clinic finds every link, puts them in order and downloads them with a checklist.</p>
-<ul><li>Several files at once, with the speed and time left for each part.</li><li>Files that share a name in Drive are all kept.</li><li>Takeout links that must be opened in the browser are tracked for you: each finished file is moved into your folder and ticked off.</li></ul>
-<a class="more" href="download-google-drive-folder-mac.html">How to download from Google Drive &rarr;</a></section>
+_FEAT_JS = """<script>
+(function(){document.documentElement.classList.add('js');
+var tabs=[].slice.call(document.querySelectorAll('.tabs button')),panes=[].slice.call(document.querySelectorAll('.pane'));
+function show(i,focus){tabs.forEach(function(b,j){b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});panes.forEach(function(p,j){p.hidden=j!==i});if(focus)tabs[i].focus()}
+tabs.forEach(function(b,i){b.onclick=function(){show(i)};b.onkeydown=function(e){var k=e.key;if(k==='ArrowRight')show((i+1)%tabs.length,1);else if(k==='ArrowLeft')show((i+tabs.length-1)%tabs.length,1)}});
+})();
+</script>"""
+_HOME_JS_BA = """<script>
+(function(){document.documentElement.classList.add('js');
+var f=document.getElementById('demo'),bb=document.getElementById('bBefore'),ba=document.getElementById('bAfter');
+function set(a){f.className='file '+(a?'after':'before');ba.setAttribute('aria-pressed',a?'true':'false');bb.setAttribute('aria-pressed',a?'false':'true')}
+bb.onclick=function(){set(0)};ba.onclick=function(){set(1)};
+var t=setTimeout(function(){set(1)},1800);[bb,ba].forEach(function(b){b.addEventListener('click',function(){clearTimeout(t)})});
+})();
+</script>"""
 
-<section class="feat" id="not-in-photos">
-<h3>See which photos are not in Apple Photos yet, before you import</h3>
-<p>Dragging a huge folder into Photos wastes hours when most of it is already there. Photo Clinic compares your folder with your Photos library, including pictures that live only in iCloud, and tells you what is already in, what is a different version, and what is really missing.</p>
-<ul><li>Side-by-side pictures of your file and the one in Photos, with links to both.</li><li>Copies only the missing ones into a new folder, named after the album that suits them best.</li><li>Can move the ones Photos already has out of the way. Nothing is deleted.</li></ul>
-<a class="more" href="photos-not-in-apple-photos.html">Find photos that are not in Apple Photos &rarr;</a></section>
+_KEYS = [
+ ("&#128197;", "Fix Google Takeout", "Real dates, places and captions back in your photos.", "fix-takeout.html"),
+ ("&#9729;", "Copy iCloud Drive", "To your own drive, even files only in iCloud.", "copy-icloud-drive-to-external-drive-mac.html"),
+ ("&#128193;", "Download from Google Drive", "Your folders, or every link in a Takeout email.", "download-google-drive-folder-mac.html"),
+ ("&#127822;", "Send to Apple Photos", "See what is missing, then import in careful batches.", "apple-photos.html"),
+ ("&#128101;", "Duplicates and tidy-up", "Found by content and moved aside, never deleted.", "find-duplicate-photos-mac.html"),
+ ("&#128680;", "Damaged photos", "Cut short or unreadable, with the reason for each.", "find-damaged-photos-mac.html"),
+ ("&#128247;", "Old libraries", "iPhoto and Aperture, with albums and keywords kept.", "old-libraries.html"),
+ ("&#128154;", "Watch Photos and iCloud", "What Apple does not tell you, every 15 minutes.", "monitor.html"),
+]
+home = ('<div class="homewide"></div>'
+ '<section class="hero2"><div><p class="kicker">Photo Clinic for Mac</p>'
+ '<h1>Fix, move, clean and rescue <span>your photos.</span></h1>'
+ '<p class="lead">For Google Takeout, iCloud and Apple Photos. Preview first. Nothing leaves your Mac.</p>'
+ '<div class="btns"><a class="btn" href="__DL__">Download for Mac</a><a class="btn2" href="features.html">See everything it does</a></div>'
+ '<ul class="facts"><li>Try it free</li><li>Preview changes nothing</li><li>Apple silicon</li></ul></div>'
+ '<div class="stack"><img class="shot" src="img/home.jpg" width="790" height="1010" alt="The Photo Clinic home screen: what do you have, then the jobs it can do"></div></section>'
+ '<h2 class="h2x" id="what">What it does</h2>'
+ '<div class="keys">' + "".join('<a href="%s"><i>%s</i><b>%s</b><span>%s</span><em>Learn more &rarr;</em></a>' % (h, ic, t, d) for ic, t, d, h in _KEYS) + '</div>'
+ '<p class="morel"><a href="features.html"><b>Everything it does, in detail &rarr;</b></a></p>'
+ '<div class="strip"><div><b>Preview first</b><span>Changes nothing until you say.</span></div><div><b>Copy, not move</b><span>Originals stay as they were.</span></div><div><b>Nothing uploaded</b><span>All on your Mac, offline.</span></div><div><b>Undo</b><span>Past runs show how to put it back.</span></div></div>'
+ '<h2 class="h2x" id="see">See a fix</h2>'
+ + ('<div class="ba"><div><h3>Before and after</h3><p>Preview shows this for a few of your real photos before anything changes. Then <b>Do it for real</b> writes it into a copy and leaves your Takeout alone.</p>'
+ '<div class="tog" role="group" aria-label="Show before or after"><button id="bBefore" aria-pressed="true">Before</button><button id="bAfter" aria-pressed="false">After</button></div></div>'
+ '<div class="file before" id="demo"><header><i>&#128247;</i>IMG_4821.jpg<small>from a Google Takeout</small></header>'
+ '<div class="row"><span>Date</span><em class="was">11 Nov 2026 (the day you downloaded it)</em><em class="now">14 Aug 2014, 14:32 (+02:00)</em></div>'
+ '<div class="row"><span>Place</span><em class="was">none</em><em class="now">Split, Croatia</em></div>'
+ '<div class="row"><span>Caption</span><em class="was">none</em><em class="now">Nona\'s birthday lunch</em></div>'
+ '<div class="row"><span>Live Photo</span><em class="was">video separate, bare</em><em class="now">paired with IMG_4821.mov</em></div>'
+ '<div class="row"><span>Album</span><em class="was">lost</em><em class="now">Family 2014</em></div></div></div>') +
+ ('<h2 class="h2x" id="price">Try it free. Then pay once.</h2>'
+ '<p class="sub2">No subscription, no account, no sign-in. Previews are always free.</p>'
+ '<div class="price"><div class="plan"><h3>Try it</h3><div class="big">Free</div><ul><li>Every tool</li><li>Previews never count and never change anything</li><li>Your first 1,000 files changed are free</li></ul><a class="btn2" href="__DL__">Download for Mac</a></div>'
+ '<div class="plan hot"><h3>Photo Clinic</h3><div class="big">US$19.99 <small>once</small></div><ul><li>No limit on files</li><li>All 1.x updates included</li><li>A key that works offline</li></ul><a class="btn" href="buy.html">Buy a licence</a></div></div>') +
+ '<p class="morel"><a href="safety.html"><b>How we keep your photos safe &rarr;</b></a></p>')
+home = home.replace("__DL__", DL)
+home += cta() + _HOME_JS_BA
 
-<section class="feat" id="duplicates">
-<h3>Find and clear duplicate photos, safely</h3>
-<p>Exact copies are found by their content, not their name, and moved into a spare folder, never deleted. Look-alikes (the same picture at another size or lightly edited) are shown side by side with a suggested keeper, and the same picture saved in more than one format is found too.</p>
-<ul><li>You can see both pictures, tick the one you prefer, and check again afterwards to be sure it worked.</li><li>Everything can be undone from Past runs.</li></ul>
-<a class="more" href="find-duplicate-photos-mac.html">How to find duplicate photos on a Mac &rarr;</a></section>
+_FEATJS = _HOME_JS.replace("var f=document.getElementById('demo')", "return;var f=document.getElementById('demo')") if False else None
+feat = ('<div class="homewide"></div><p class="crumb"><a href="index.html">&larr; Photo Clinic</a></p>'
+ '<h1 style="margin-top:6px">Everything Photo Clinic does</h1>'
+ '<p class="sub2">The six jobs, with a real screenshot of each. Every job starts with a preview that changes nothing.</p>'
+ '<div class="exp"><div class="tabs" role="tablist" aria-label="What Photo Clinic does">%s</div>%s</div>'
+ '<h2 class="h2x" id="all">Twenty things it can do</h2>'
+ '<p class="sub2">Each one links to how it works.</p><div class="cap">%s</div>'
+ + ('<h2 class="h2x" id="safe">Built so you cannot hurt your photos</h2><div class="safe4">'
+ '<div><b>Preview first</b><span>See every change and a before-and-after strip before anything is written.</span></div>'
+ '<div><b>Copy, do not move</b><span>Fixed copies go to a new folder. Fix in place says so in capitals.</span></div>'
+ '<div><b>Nothing is deleted quietly</b><span>Duplicates and leftovers are moved aside; deleting needs your confirmation.</span></div>'
+ '<div><b>Stays on your Mac</b><span>Your photos are never uploaded. The only network use is the copying you ask for and checking for updates.</span></div></div>'
+ '<p><a href="safety.html"><b>How we keep your photos safe &rarr;</b></a></p>') + ('<h2 class="h2x">How it works</h2><ol class="steps">'
+ '<li><b>Tell it what you have.</b> Drop in your Takeout zips, a folder, an old library, or point it at your Photos library.</li>'
+ '<li><b>Read the preview.</b> It shows what would change. Nothing is touched yet.</li>'
+ '<li><b>Press go.</b> Your photos are copied, fixed and tidied into a new folder. Your originals stay as they were.</li></ol>') + ('<h2 class="h2x">What went wrong for us</h2><p class="sub2">We tried to move a big library out of Google Photos and into Apple Photos. It is probably what is going wrong for you too.</p>'
+ '<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%%,380px),1fr))">'
+ '<div class="card"><i>&#128196;</i><h3>The photos come out, the story does not</h3><p>Google keeps the dates, places and captions in separate files. The photos arrive bare, and many show the day you downloaded them.</p><a class="more" href="fix-takeout.html">How we fix that &rarr;</a></div>'
+ '<div class="card"><i>&#128101;</i><h3>Duplicates multiply</h3><p>Edited copies, album copies, the same picture at two sizes. It is hard to tell what is safe to remove.</p><a class="more" href="tidy.html">How we sort them &rarr;</a></div>'
+ '<div class="card"><i>&#127822;</i><h3>Apple Photos will not tell you what it is doing</h3><p>Imports have no undo. iCloud can take days to catch up, and the reasons are buried in logs nobody reads.</p><a class="more" href="problems.html">What we read for you &rarr;</a></div>'
+ '<div class="card"><i>&#128190;</i><h3>Old libraries and tired drives</h3><p>Old iPhoto and Aperture libraries, and drives that stall halfway through a copy.</p><a class="more" href="old-libraries.html">How we get them out &rarr;</a></div></div>'
+ '<p><a href="story.html"><b>Read what we learned, in plain words &rarr;</b></a></p>') + ('<h2 class="h2x">Questions we hear</h2><ul class="ticks">'
+ + "".join('<li><a href="%s">%s</a></li>' % q for q in [
+   ("how-to-fix-google-takeout-metadata-mac.html", "How do I fix Google Takeout metadata on a Mac?"),
+   ("google-takeout-dates-wrong.html", "Why do my Google Takeout photos show the wrong date?"),
+   ("google-takeout-json-files.html", "What are all those .json files in my Takeout?"),
+   ("move-google-photos-to-apple-photos.html", "How do I move from Google Photos to Apple Photos?"),
+   ("icloud-photos-stuck-syncing.html", "Is iCloud Photos slow, or stuck?"),
+   ("find-duplicate-photos-mac.html", "How do I find and remove duplicate photos on a Mac?"),
+   ("copy-icloud-drive-to-external-drive-mac.html", "How do I copy iCloud Drive to an external drive on a Mac?"),
+   ("download-google-drive-folder-mac.html", "How do I download a Google Drive folder, or my Takeout files from an email?"),
+   ("photos-not-in-apple-photos.html", "How do I find which photos are not in Apple Photos yet?"),
+   ("find-damaged-photos-mac.html", "How do I find damaged or unreadable photos?")])
+ + '</ul>'))
+feat = feat % ("".join('<button role="tab" id="t%d" aria-selected="%s" aria-controls="p%d"%s>%s</button>' % (i, "true" if i == 0 else "false", i, "" if i == 0 else ' tabindex="-1"', t[0]) for i, t in enumerate(_TABS)),
+               "".join(_pane(i, *t[1:]) for i, t in enumerate(_TABS)),
+               "".join('<a href="%s"><i>%s</i><b>%s</b><span>%s</span></a>' % (h, ic, t, d) for ic, t, d, h in _CAPS))
+feat = feat.replace("__DL__", DL)
+feat += cta() + _FEAT_JS
 
-<section class="feat" id="damaged">
-<h3>Find damaged or unreadable photos, and rescue the good ones</h3>
-<p>Photos that stopped short, empty files, and zips that did not finish downloading are found before they cause trouble, with the reason for each. If a drive is failing, Photo Clinic copies what still reads, gently, skips the stuck files and tries them last.</p>
-<a class="more" href="find-damaged-photos-mac.html">How to find damaged photos &rarr;</a></section>
-
-<section class="feat" id="organise">
-<h3>Organise a messy pile of folders, zips and old libraries into one dated library</h3>
-<p>Point Photo Clinic at a drive full of Takeout zips, loose folders and old libraries. It works out what each part is, copies everything into one library filed by year and month, keeps one copy of each picture and leaves your originals alone.</p>
-<a class="more" href="organise-photos-by-date-mac.html">Organise photos by date &rarr;</a></section>
-
-<section class="feat" id="scan">
-<h3>Check everything in one scan and get a plan</h3>
-<p>One button reads your folders and your library and gives a health score out of 100, then a plan: what would be fixed, what is duplicated, what is damaged, which videos will not play. Each line has <b>Show me</b> and <b>Do it now</b>, and you can check again to be sure it is done.</p>
-<a class="more" href="tools.html#check">The Check tab &rarr;</a></section>
-
-<section class="feat" id="send-to-photos">
-<h3>Send photos to Apple Photos in careful batches</h3>
-<p>Photos has no undo for imports and can choke on a big one. Photo Clinic sends your library oldest first in batches, keeps Live Photos together, turns folders into albums, and waits for iCloud to keep up before the next batch.</p>
-<a class="more" href="apple-photos.html">Moving into Apple Photos &rarr;</a></section>
-
-<section class="feat" id="watch">
-<h3>Watch Apple Photos and iCloud: is it syncing, or stuck?</h3>
-<p>A reading of how your library is doing every 15 minutes, a live meter of upload speed and what is waiting, and the hidden Photos and iCloud messages explained in plain words with steps to try. Apple's own status is one click away.</p>
-<a class="more" href="monitor.html">Monitor Photos and iCloud &rarr;</a> &middot; <a class="more" href="icloud-photos-stuck-syncing.html">Is iCloud Photos stuck? &rarr;</a></section>
-
-<section class="feat" id="old-libraries">
-<h3>Rescue photos from an old iPhoto or Aperture library</h3>
-<p>The library's own records are read, so albums, events, keywords and ratings come out with the pictures, even from an old or failing drive.</p>
-<a class="more" href="old-libraries.html">Old libraries &rarr;</a></section>
-
-<section class="feat" id="videos">
-<h3>Make old videos play: convert AVI, MPG, WMV, MTS and 3GP to MP4</h3>
-<p>Old camera and phone formats do not play everywhere or import into Photos. Photo Clinic converts them to MP4, without re-encoding when it can, and keeps your original or moves it aside, as you choose.</p>
-<a class="more" href="tools.html#videos">The Videos tool &rarr;</a></section>
-
-<section class="feat" id="safe">
-<h3>Safe by design: preview first, copy not move, nothing leaves your Mac</h3>
-<p>Every job starts as a preview that changes nothing. Files are copied, not moved, and nothing is deleted without you typing a confirmation. Your photos are never uploaded; the only network use is the Google and iCloud copying you ask for and checking for a new version.</p>
-<a class="more" href="safety.html">How we keep your photos safe &rarr;</a></section>
-</div>
-
-<h2>Free, and open</h2>
-<p class="sub">Photo Clinic is free under the MIT licence, for Macs with Apple silicon, signed and checked by Apple.</p>
-<p><a href="tools.html"><b>See every tool, one line each &rarr;</b></a></p>
-
-<h2>What went wrong for us</h2>
-<p class="sub">It is probably what is going wrong for you too.</p>
-<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%%,380px),1fr))">
-<div class="card"><i>&#128196;</i><h3>The photos come out, the story does not</h3><p>Google keeps the dates, places and captions in separate files. The photos arrive bare, and many show the day you downloaded them.</p><a class="more" href="fix-takeout.html">How we fix that &rarr;</a></div>
-<div class="card"><i>&#128101;</i><h3>Duplicates multiply</h3><p>Edited copies, album copies, the same picture at two sizes. It is hard to tell what is safe to remove.</p><a class="more" href="tidy.html">How we sort them &rarr;</a></div>
-<div class="card"><i>&#127822;</i><h3>Apple Photos will not tell you what it is doing</h3><p>Imports have no undo. iCloud can take days to catch up, and the reasons are buried in logs nobody reads.</p><a class="more" href="problems.html">What we read for you &rarr;</a></div>
-<div class="card"><i>&#128190;</i><h3>Old libraries and tired drives</h3><p>Old iPhoto and Aperture libraries, and drives that stall halfway through a copy.</p><a class="more" href="old-libraries.html">How we get them out &rarr;</a></div>
-</div>
-<p><a href="story.html"><b>Read what we learned, in plain words &rarr;</b></a></p>
-
-<h2>Questions we hear</h2>
-<ul class="ticks">
-<li><a href="how-to-fix-google-takeout-metadata-mac.html">How do I fix Google Takeout metadata on a Mac?</a></li>
-<li><a href="google-takeout-dates-wrong.html">Why do my Google Takeout photos show the wrong date?</a></li>
-<li><a href="google-takeout-json-files.html">What are all those .json files in my Takeout?</a></li>
-<li><a href="move-google-photos-to-apple-photos.html">How do I move from Google Photos to Apple Photos?</a></li>
-<li><a href="icloud-photos-stuck-syncing.html">Is iCloud Photos slow, or stuck?</a></li>
-<li><a href="find-duplicate-photos-mac.html">How do I find and remove duplicate photos on a Mac?</a></li>
-<li><a href="copy-icloud-drive-to-external-drive-mac.html">How do I copy iCloud Drive to an external drive on a Mac?</a></li>
-<li><a href="download-google-drive-folder-mac.html">How do I download a Google Drive folder, or my Takeout files from an email?</a></li>
-<li><a href="photos-not-in-apple-photos.html">How do I find which photos are not in Apple Photos yet?</a></li>
-<li><a href="find-damaged-photos-mac.html">How do I find damaged or unreadable photos?</a></li>
-</ul>
-
-<h2>How it works</h2>
-<ol class="steps">
-<li><b>Tell it what you have.</b> Drop in your Google Takeout zips, a folder, an old library, or point it at your Photos library.</li>
-<li><b>Read the preview.</b> It shows what would change. Nothing is touched yet.</li>
-<li><b>Press go.</b> Your photos are copied, fixed and tidied into a new folder. Your originals stay as they were.</li>
-</ol>
-<div class="callout"><b>Our promise.</b> Preview first. Copy, do not move. Undo where we can. Nothing is uploaded. You can read how in <a href="safety.html">Safety</a>.</div>
-%s""" % (DL, cta())
 FAQ_HOME = [
- ("Is Photo Clinic free?", "Yes. Photo Clinic is free for Macs with Apple silicon, under the MIT licence."),
+ ("Is Photo Clinic free?", "You can try every tool free: previews never count, and your first 1,000 files changed are free. After that it is a one-time US$19.99 payment, with no subscription. It runs on Macs with Apple silicon."),
  ("Does Photo Clinic upload my photos?", "No. Your photos never leave your Mac. The only network use is checking for a new version and the Google Drive or iCloud copying you ask for."),
  ("Can Photo Clinic copy iCloud Drive to an external drive?", "Yes. It copies one file at a time, asks iCloud to send files that are only in the cloud, checks each copy, frees the space again, and carries on after any stop. It can also compare with an earlier copy and fill in only the gaps."),
  ("How do I fix wrong dates in a Google Takeout?", "Photo Clinic reads the .json files Google leaves beside each photo and writes the real date, place and caption back into a copy of the photo. It starts as a preview that changes nothing."),
  ("Can it show which photos are not in Apple Photos yet?", "Yes. It compares a folder with your Photos library, including pictures that exist only in iCloud, and shows what is already in Photos, what is a different version and what is missing."),
 ]
 LD_FAQ = '<script type="application/ld+json">' + __import__("json").dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a_}} for q, a_ in FAQ_HOME]}) + '</script>'
-page("index.html", "Photo Clinic", "A free Mac app that fixes Google Takeout photos, copies iCloud Drive and Google Drive to your drive, finds duplicates and shows what is not in Apple Photos yet.", home, ld=LD_FAQ)
+page("index.html", "Photo Clinic", "Mac app that fixes Google Takeout dates, copies iCloud Drive, finds duplicates and damaged photos and sends them to Apple Photos. Try it free.", home, ld=LD_FAQ)
+page("features.html", "Features", "Everything Photo Clinic does for Google Takeout, iCloud and Apple Photos: the six jobs, twenty things it can do, and how it keeps your photos safe.", feat, "features.html")
 
 # ---------------------------------------------------------------- story
 b = head("Our story", "Photos is hard. Leaving Google Photos is harder.", "We struggled with it, a lot. This page is what we learned the hard way, so you can skip the struggle.")
@@ -608,7 +717,7 @@ b += """<div class="callout"><b>Always safe to try.</b> Everything starts as a p
 page("tools.html", "All tools", "Every Photo Clinic tool in plain words: fix, tidy, move, check and rescue.", b, "tools.html")
 
 # ---------------------------------------------------------------- fix takeout
-b = head("Google Takeout metadata fixer for Mac", "Fix your Google Takeout metadata and give every photo its story back", "Photo Clinic is a free Google Takeout metadata fixer for Mac. Google keeps the dates, places and captions in separate files and leaves the photos themselves bare. Photo Clinic reads those files and writes everything back.", "easy-fix.jpg", "The Fix my photos screen with quick jobs and options", "Fix my photos: choose a style, then look at your files")
+b = head("Google Takeout metadata fixer for Mac", "Fix your Google Takeout metadata and give every photo its story back", "Photo Clinic is a Google Takeout metadata fixer for Mac, free to try. Google keeps the dates, places and captions in separate files and leaves the photos themselves bare. Photo Clinic reads those files and writes everything back.", "easy-fix.jpg", "The Fix my photos screen with quick jobs and options", "Fix my photos: choose a style, then look at your files")
 b += """<h2>What goes wrong in a Takeout</h2>
 %s
 <h2>What Photo Clinic puts right</h2>
@@ -633,7 +742,7 @@ b += """<h2>What goes wrong in a Takeout</h2>
  ticks(["Every style starts as a <b>preview</b>. Nothing changes until you press <b>Do it for real</b>.", "Compare all five in one table, and save your own settings as a favourite with the star."]),
  ticks(["A <b>pre-flight check</b> tells you what is in your Takeout before anything runs.", "A <b>before-and-after storyboard</b> shows a few of your real photos with what changes in the date, place and caption.", "Your originals are <b>copied, not touched</b>.", "<b>Start here</b> can do all of this for you: it looks at what you have and builds the plan."]),
  cta(), nextlinks(("tools.html", "All tools"), ("monitor.html", "Monitor your Photos library")))
-page("fix-takeout.html", "Google Takeout metadata fixer for Mac", "A free Google Takeout metadata fixer for Mac: restore the real dates, places, captions, Live Photos and albums that Google leaves out of your exported photos.", b, "fix-takeout.html")
+page("fix-takeout.html", "Google Takeout metadata fixer for Mac", "A Google Takeout metadata fixer for Mac, free to try: restore the real dates, places, captions, Live Photos and albums that Google leaves out of your exported photos.", b, "fix-takeout.html")
 
 # ---------------------------------------------------------------- monitor
 b = head("Monitor", "Is Photos syncing, or is it stuck?", "A big iCloud library can take days or weeks to sync, and from the outside it is hard to tell working from stuck. Photo Clinic keeps watch, shows the trend, and tells you in plain words.", "photos-health.jpg", "The Photos Health screen with a plain verdict, library counts and trend", "Photos Health (sample data)")
@@ -756,11 +865,11 @@ b += """<h2>Safe</h2>
 <h2 id="app-store">Why is it not in the Mac App Store?</h2>
 <p class="sub">Because the App Store would make it do less. Apps there must run inside Apple's <b>sandbox</b>, which walls an app off from the rest of your Mac. Photo Clinic's whole job is to reach across that wall:</p>
 %s
-<p>That is why Photo Clinic is downloaded from here instead. It is still <b>signed with a registered Apple developer ID and checked (notarised) by Apple</b>, so macOS opens it without scary warnings. Being outside the App Store also keeps it free and simple to update.</p>
+<p>That is why Photo Clinic is downloaded from here instead. It is still <b>signed with a registered Apple developer ID and checked (notarised) by Apple</b>, so macOS opens it without scary warnings. Being outside the App Store also keeps it simple to update.</p>
 <div class="callout"><b>Could that change?</b> A cut-down App Store version, with fewer checks and no Photos monitoring, is possible if enough people ask. For now we would rather do the whole job well.</div>
 <h2>Questions</h2>
 <details><summary>Why is it not in the Mac App Store?</summary><p>The App Store requires apps to run in a sandbox, and Photo Clinic needs to read your Photos library, any folder you pick and the system log. <a href="#app-store">Read the full answer</a>.</p></details>
-<details><summary>Is it really free?</summary><p>Yes. It is free to use, under the MIT licence. There is no account and no subscription.</p></details>
+<details><summary>Is it really free?</summary><p>It is free to try: previews never count, and your first 1,000 files changed are free. After that it is a one-time US$19.99 licence. There is no account and no subscription.</p></details>
 <details><summary>Which Macs does it run on?</summary><p>Apple silicon Macs today. It needs no extra software. An Intel version is not available yet.</p></details>
 <details><summary>Does it work on Windows or iPhone?</summary><p>Not yet. Photo Clinic is a Mac app, and the Apple Photos checks only make sense on a Mac.</p></details>
 <details><summary>Will it change my Google Takeout files?</summary><p>No. By default it copies your photos to a new folder and fixes the copies.</p></details>
@@ -812,7 +921,7 @@ answer("how-to-fix-google-takeout-metadata-mac.html", "How to fix Google Takeout
 <h2>Two ways to do it</h2>
 <div class="pair">
 <div class="card"><h3>With a script or command-line tool</h3><p>Free scripts and open-source tools exist. They can work well if you are happy using Terminal, installing the tools they need, and reading their notes. Check that the one you pick handles long and numbered file names, edited copies, Live Photos and time zones, and that it works on a copy, not your only set of photos.</p></div>
-<div class="card"><h3>With an app (Photo Clinic)</h3><p>Photo Clinic is a free Mac app with a preview, so you see what would change before anything does. It copies your photos to a new folder and fixes the copies. It also pairs Live Photos, matches edits, flags wrong dates and can rebuild missing ones. No Terminal needed.</p></div>
+<div class="card"><h3>With an app (Photo Clinic)</h3><p>Photo Clinic is a Mac app, free to try, with a preview, so you see what would change before anything does. It copies your photos to a new folder and fixes the copies. It also pairs Live Photos, matches edits, flags wrong dates and can rebuild missing ones. No Terminal needed.</p></div>
 </div>
 <h2>The steps, whichever you choose</h2>
 <ol class="steps">
@@ -916,9 +1025,53 @@ def release(ver, date, tag, note, items, latest=False):
     return '<section class="rel" id="v%s"><div class="relhead"><h2>%s%s</h2><span class="reldate">%s</span></div><p class="sub">%s</p>%s<p><a href="https://github.com/daviddef/photoclinic-releases/releases/download/%s/PhotoClinic-%s-arm64.dmg">Download %s</a></p></section>' % (ver, ver, badge, date, note, items, tag, ver, ver)
 
 b = head("Versions", "What is new in each version", "Every release, newest first. The app tells you when an update is ready, so you never have to check.")
+b += release("1.1.13", "1 December 2026", "v1.1.13", "Plan: say what you want in your own words. Plus fixes for unzipping Apple exports on a Synology NAS.", ticks([
+  "<b>Plan is the new front screen.</b> Type what you want, or tap the pictures, and the steps appear, ready to preview and run. Steps you are not using are greyed out, or hidden with <b>Hide unused</b>. The older Workflow screen is still there.",
+  "<b>Switches and figures by asking:</b> try <i>turn on the sync meter</i> or <i>how big is my photo library</i>.",
+  "<b>Answers from the user guide.</b> Ask a question such as <i>how do i copy files from google photos to apple photos</i>. The guide has new sections on Google Photos, Google Takeout, Sync meter and Live watch.",
+  "<b>Did you mean&hellip;?</b> On Macs with Apple Intelligence available, Apple's model on your Mac can suggest what you meant when your words are not understood. It can be wrong, so nothing is planned or switched on until you tap it. Nothing you type leaves your Mac.",
+  "<b>Names a network drive cannot show</b> (such as a <code>:</code>, or two names differing only by capitals) are renamed on the Synology NAS after unzipping, and still match Apple's lists. <b>Only fix file names</b> repairs files already unpacked.",
+  "<b>Accented file names</b> stored in a different form are now recognised as unpacked.",
+  "<b>Clearer progress for unzipping:</b> counts while zips are checked, and the Activity panel lists renames and highlights problems.",
+  "<b>Help behind every <i>i</i> button</b> for each step and setting, and Apple exports are no longer called Takeout in logs and past runs."]), latest=True)
+b += release("1.1.8", "30 November 2026", "v1.1.8", "Tidy leaves an Apple export's lists where they are.", ticks([
+  "<b>Apple's CSV files stay put.</b> Tidy's option to move non-photo files no longer moves Photo Details, Albums or Memories lists, so the Apple export details step can still read them. Other CSV files are moved as before."]), latest=False)
+b += release("1.1.7", "30 November 2026", "v1.1.7", "Add and remove sources from the first workflow step.", ticks([
+  "<b>Remove a source</b> with the &times; on its row. Each source shows its name and the folder it is in.",
+  "<b>Add or choose</b> opens your recent sources right under the button.",
+  "While a job is running, sources cannot be removed."]), latest=False)
+b += release("1.1.6", "30 November 2026", "v1.1.6", "Easier to choose an Apple export, and a tidier source section.", ticks([
+  "<b>Apple export card:</b> choose <b>The whole export folder</b> or <b>Single parts</b>. A new choice replaces a folder or parts it overlaps.",
+  "<b>Takeout zips is now Zip files</b>, since it picks any zips.",
+  "<b>Tidier chosen and last used lists.</b> Each chosen item is one row with its name and the folder it is in. Last used items show names only; hover to see the whole path."]), latest=False)
+b += release("1.1.5", "30 November 2026", "v1.1.5", "Clearer setup steps, and Apple export wording.", ticks([
+  "<b>A green tick</b> shows on each setup step once you have chosen it.",
+  "<b>Full folder paths.</b> Hover over Source or Destination to see the whole path. The chosen and last-used buttons show it underneath the name.",
+  "<b>Change in place shows Destination as Not needed</b>, unless unzip is set to use your target.",
+  "<b>Apple export steps say so.</b> The step is called Unzip Apple export, and Fix describes the Apple details instead of Google info."]), latest=False)
+b += release("1.1.4", "26 November 2026", "v1.1.4", "Unzipping and copying on a Synology NAS, ready for Apple exports.", ticks([
+  "<b>Apple export: only the photo parts are unzipped.</b> Mail, Notes, iCloud Drive and the other zips stay packed unless you tick <b>Also unzip the other Apple zips</b>. Those left packed no longer stop Fix in place.",
+  "<b>A stopped unzip on the NAS carries on.</b> Zips whose files are already there at full size are not unpacked again.",
+  "<b>How to unzip on a NAS.</b> A new i button on the Unzip step explains it, from the app or by hand over SSH, with commands to copy.",
+  "<b>Let the NAS copy large files itself.</b> Off until you switch it on. Files of 20 MB or more copied between NAS folders do not travel through your Mac, and are copied the usual way if the NAS cannot do it. New, and so far tested only against a stand-in NAS."]), latest=False)
+b += release("1.1.3", "26 November 2026", "v1.1.3", "Apple export is now a source: the real dates and favourites go back on your photos.", ticks([
+  "<b>Apple export source.</b> A new card for the zips Apple sends from privacy.apple.com. Photo Clinic recognises them, says which parts are missing, and counts the photos, videos, favourites, hidden photos and albums without unpacking anything.",
+  "<b>A new step, Apple export details.</b> After Unzip, it puts back the real file dates and writes a small info file beside each favourite and beside any photo with no date inside it. Fix then writes the dates and a 5-star rating into the photos. A preview changes nothing, and it does not run when you choose Make copies."]), latest=False)
+b += release("1.1.2", "12 November 2026", "v1.1.2", "The licence text now names a contact address.", ticks([
+  "<b>A clearer licence.</b> The licence in the app describes a licensed product, not free software, and gives an address for licence questions or a lost key."]), latest=False)
+b += release("1.1.1", "12 November 2026", "v1.1.1", "Every step shows what it changed, and a renamed source is picked up.", ticks([
+  "<b>Every step shows what it changed.</b> Fix and Tidy finish with a total, such as 2,948 changes made, and under it how many dates, locations, captions, people tags and Live Photos changed.",
+  "<b>A renamed source is picked up.</b> After Fix renamed your folder, the next step could still look for the old name and find nothing. It now waits and uses the new name.",
+  "<b>iCloud Drive and Google Drive are sources again.</b> Two new cards in the Source step."]), latest=False)
+b += release("1.1.0", "11 November 2026", "v1.1.0", "A clearer Workflow screen, a licence you can buy, and a fix for Check for updates.", ticks([
+  "<b>Workflow is four tiles.</b> Source, Destination, Workflow and How much, each in its own colour, with an i button for the details. Nothing is chosen for you, and a confirmation comes before your steps appear.",
+  "<b>Last used, and recent runs.</b> Every step shows what you used last time. The last six runs and their settings are listed at the bottom, and Use again brings them back.",
+  "<b>Start again, and a summary of each run.</b> When a run finishes you see how it ran and what changed. All and None tick or untick every step.",
+  "<b>A licence.</b> A one-time US$19.99 payment, no subscription. Your first 1,000 files changed are free and previews never count. The limit is not switched on yet.",
+  "<b>Check for updates works again.</b> It could say it was offline when GitHub limited requests from your network."]), latest=False)
 b += release("1.0.129", "10 November 2026", "v1.0.129", "A stray zip no longer stops Fix, and Tidy can move non-photo files aside.", ticks([
   "<b>A small stray zip no longer stops Fix in place.</b> A zip under 100 MB that is not a Google Takeout (one photo someone zipped) is left alone and named in the result. Takeout zips and large zips still stop it, and the error now lists which zips they are.",
-  "<b>Move non-photo files into _other_files.</b> A new Tidy option moves PDFs, documents, notes and stray zips into an _other_files folder inside the folder you chose, keeping their sub-folders. Nothing is deleted. Photos, videos, Google info files, junk and Takeout zips stay. The preview lists every file first."]), latest=True)
+  "<b>Move non-photo files into _other_files.</b> A new Tidy option moves PDFs, documents, notes and stray zips into an _other_files folder inside the folder you chose, keeping their sub-folders. Nothing is deleted. Photos, videos, Google info files, junk and Takeout zips stay. The preview lists every file first."]), latest=False)
 b += release("1.0.128", "8 November 2026", "v1.0.128", "Deleting zips as they go works, Stop answers, and the Unzip settings are shorter.", ticks([
   "<b>Delete as they go uses a plain confirmation.</b> The box that asked you to type DELETE would not open on some Macs, so Run did nothing. It is now an ordinary box with a red warning and a Delete as they go button. A zip is still deleted only after every file in it is unpacked and checked.",
   "<b>A failed start tells you why.</b> If Run or Preview cannot start, a message says so for a few seconds instead of nothing happening.",
@@ -1266,7 +1419,7 @@ b += """<h2>Why copying iCloud Drive is hard</h2>
 <h3>Does it change anything in iCloud?</h3><p>No. It only reads iCloud Drive. Files it brings down for a copy are taken off your Mac again afterwards (if you leave that option ticked), and the optional Finder tag is only a label.</p>
 <h3>How long does it take?</h3><p>It depends on your internet speed. Photo Clinic shows the current speed and an honest time left. The copy can be stopped and carried on at any time, even after a restart.</p>
 <h3>Where do my files go?</h3><p>Into a folder called <i>iCloud Drive</i> inside the folder you choose, keeping your folder structure.</p>
-<h3>Is it free?</h3><p>Yes, free for Macs with Apple silicon.</p>
+<h3>Is it free?</h3><p>Free to try on Macs with Apple silicon: previews never count, and your first 1,000 files changed are free. After that it is a one-time US$19.99 licence.</p>
 </div>
 %s%s""" % (
  ticks(["Files that are <b>only in iCloud</b> are not on your Mac, so Finder has to download each one first, and it gives up or skips some.", "Hundreds of gigabytes fill your Mac before they reach the drive.", "When the numbers do not match, <b>you cannot tell which files are missing</b>.", "Any stop, sleep or error means starting again."], "bad"),
@@ -1320,7 +1473,7 @@ b += """<h2>The problem</h2>
  ticks(["<b>Pictures in your folder</b>", "<b>Already in Photos</b>, the same file", "<b>Photos has the name, but a different file</b>, which could be an edited, resized or better copy", "<b>Not in Photos at all</b>"]),
  ticks(["<b>Copy the missing ones</b> into a new folder, ready to import. They are filed in a folder named after the album that fits best (the album most of that folder's other pictures are already in), so Photo Clinic's album-from-folder import files them correctly.", "<b>Move the ones Photos already has aside</b> into a folder called <i>_already_in_Photos</i> inside your own folder. Nothing is deleted, you can undo it, and you delete that folder yourself when you are sure.", "<b>Send them to Apple Photos</b> in careful batches, with a small test first."]),
  cta(), nextlinks(("apple-photos.html", "Send to Apple Photos"), ("find-duplicate-photos-mac.html", "Find duplicates")))
-page("photos-not-in-apple-photos.html", "Find photos that are not in Apple Photos yet", "Find which photos in a folder are not already in your Apple Photos library, even pictures only in iCloud, and import only those. Free Mac app.", b, "photos-not-in-apple-photos.html")
+page("photos-not-in-apple-photos.html", "Find photos that are not in Apple Photos yet", "Find which photos in a folder are not already in your Apple Photos library, even pictures only in iCloud, and import only those. Free to try.", b, "photos-not-in-apple-photos.html")
 
 # ---------------------------------------------------------------- damaged photos
 b = head("Damaged photos", "How to find damaged or unreadable photos on a Mac", "A photo that stopped short, an empty file, or a zip that never finished downloading can cause import errors later. Find them first, and rescue the good files from a failing drive.")
@@ -1336,7 +1489,7 @@ b += """<h2>What it finds</h2>
  ticks(["Pictures and videos that are <b>cut short</b>, with the end missing.", "<b>Empty</b> files with a name and nothing inside.", "Files that <b>cannot be opened</b> or are named as one type and are really another.", "Zip files that are damaged or incomplete.", "Each one is listed with the reason, in plain words, and left out of a fixed copy."]),
  ticks(["Copies what still reads, <b>gently</b>, so a struggling drive is not pushed harder.", "Skips a stuck file after a short wait, carries on, and lists what it skipped.", "Tries the stuck ones again last, and can try again later.", "Lists a good copy elsewhere when it finds one."]),
  cta(), nextlinks(("old-libraries.html", "Old libraries"), ("tidy.html", "Duplicates and tidy-up")))
-page("find-damaged-photos-mac.html", "Find damaged or unreadable photos on a Mac", "How to find damaged, cut-short or empty photos and videos on a Mac, and rescue the good files from a failing drive. Free.", b, "find-damaged-photos-mac.html")
+page("find-damaged-photos-mac.html", "Find damaged or unreadable photos on a Mac", "How to find damaged, cut-short or empty photos and videos on a Mac, and rescue the good files from a failing drive. Free to try.", b, "find-damaged-photos-mac.html")
 
 
 # ---------------------------------------------------------------- long guides
@@ -1529,7 +1682,7 @@ b += """<h2>Moving and copying</h2>
  cta())
 page("guides.html", "Guides", "Plain-language guides on Google Takeout, iCloud Drive, Apple Photos, duplicates and photo dates, from the Photo Clinic team.", b, "guides.html")
 
-b = head("About", "About Photo Clinic", "Photo Clinic is a free Mac app and a set of plain-language guides, made by people who got stuck moving a large family photo library.")
+b = head("About", "About Photo Clinic", "Photo Clinic is a Mac app, free to try, and a set of plain-language guides, made by people who got stuck moving a large family photo library.")
 b += """<h2>Why it exists</h2>
 <p>We set out to move a large family photo library out of Google Photos and into Apple Photos. Dates came out wrong, places and captions went missing, duplicates piled up, iCloud stalled without saying why, and copies of iCloud Drive came out with files missing and no way to see which. Existing tools each solved a piece of it. We built Photo Clinic to solve all of it in one place, and wrote down what we learned.</p>
 <h2>What it is</h2>
@@ -1539,14 +1692,14 @@ b += """<h2>Why it exists</h2>
 <h2>How it is made and checked</h2>
 %s
 <h2>How it is paid for</h2>
-<p>The app is free. The website may show advertising to help pay for hosting and development. Ads never appear inside the app, and the app contains no tracking.</p>
+<p>The app is free to try, then a one-time US$19.99 licence. The website may show advertising to help pay for hosting and development. Ads never appear inside the app, and the app contains no tracking.</p>
 <h2>Get in touch</h2>
 <p>Questions, problems and ideas are welcome: see <a href="contact.html">Contact</a>.</p>
 %s""" % (
- ticks(["A <b>free Mac app</b> (Apple silicon) under the MIT licence. Signed and checked by Apple.", "A growing set of <a href=\"guides.html\">guides</a> that explain the problems in plain words, whether or not you use the app.", "An independent project, not affiliated with Google or Apple."]),
+ ticks(["A <b>Mac app</b> (Apple silicon), free to try and US$19.99 once. Signed and checked by Apple.", "A growing set of <a href=\"guides.html\">guides</a> that explain the problems in plain words, whether or not you use the app.", "An independent project, not affiliated with Google or Apple."]),
  ticks(["Every change the app makes starts as a <b>preview</b>, and copies are made instead of moving your originals.", "The app has nearly two hundred <b>automated tests</b> that run on every change, using made-up photo libraries, zip files and folders.", "It is tried on real libraries as well as test ones, not only on made-up data.", "Explanations of Apple Photos and iCloud messages say how sure we are. See <a href=\"editorial-policy.html\">how we write</a>."]),
  cta())
-page("about.html", "About", "About Photo Clinic: a free Mac app and plain-language guides, made by people who got stuck moving a large family photo library.", b, "about.html")
+page("about.html", "About", "About Photo Clinic: a Mac app, free to try, and plain-language guides, made by people who got stuck moving a large family photo library.", b, "about.html")
 
 b = head("Contact", "Contact Photo Clinic", "The best way to reach us is by email. We read everything, and we would like to hear what went wrong.")
 b += """<h2>Email</h2>
@@ -1572,15 +1725,44 @@ b += """<h2>What we write about</h2>
 <h2>Corrections and updates</h2>
 <p>Each guide shows when it was last reviewed. When something changes, such as a new version of macOS or a change in how Google exports photos, we update the guide and the date. To report a mistake, <a href="contact.html">contact us</a>.</p>
 <h2>Advertising</h2>
-<p>Ads, if shown, never decide what we write. We do not take payment to recommend anything, and Photo Clinic itself is free.</p>
+<p>Ads, if shown, never decide what we write. We do not take payment to recommend anything, and Photo Clinic itself is free to try, then US$19.99 once.</p>
 %s""" % (
  ticks(["Steps are tried on a real Mac, on a real library, before they are written down.", "Numbers in examples come from real runs, with names and paths changed or removed.", "Claims about how other products behave are checked against the product's own documentation where it exists.", "Where the app and the guide disagree, we fix whichever is wrong."]),
  cta())
 page("editorial-policy.html", "How we write", "How the Photo Clinic team writes and checks the guides on this site, how sure we are about Apple and Google behaviour, and how we correct mistakes.", b, "editorial-policy.html")
 
+BUY_URL = "https://buy.stripe.com/3cIfZi4yA3Srdwx6Hh0kE00"
+b = """<p class="crumb"><a href="index.html">&larr; Photo Clinic</a></p>
+<div class="phead one"><div><p class="kicker">Buy</p><h1>One payment. Yours to keep.</h1>
+<p class="lead">Photo Clinic is a single payment of <b>US$19.99</b>. No subscription, no account, and your photos never leave your Mac.</p>
+<a class="btn" href="%s">Buy Photo Clinic &ndash; US$19.99</a>
+<p class="note">Secure payment by Stripe &middot; your licence key appears on the next page</p></div></div>
+<h2>Try it first</h2>
+<p>Download Photo Clinic and look at your library for free. Previews never count and never change anything. Your first 1,000 photos and files changed are free too, so you can see it work on your own library before you pay.</p>
+<h2>What you get</h2>
+%s
+<h2>How it works</h2>
+%s
+<h2>Questions</h2>
+<div class="faq">
+<h3>Is it a subscription?</h3><p>No. You pay once. Version 1 keeps working, and every 1.x update is included.</p>
+<h3>Where do I get my key?</h3><p>Straight after you pay, on the page you land on. Copy it somewhere safe; a screenshot is enough.</p>
+<h3>Do you see my photos?</h3><p>No. Photo Clinic works on your Mac. The only thing we receive is your payment email, to make your key.</p>
+<h3>Something went wrong with my payment or key</h3><p>Write to us on the <a href="contact.html">contact page</a> with the email you paid with and we will sort it out.</p>
+</div>
+%s""" % (BUY_URL,
+ ticks(["Every tool in Photo Clinic, with no limit on the number of photos", "All 1.x updates, free", "A key that works offline, with no account and no sign-in", "Support from the people who make it"]),
+ ticks(["Pay with a card on Stripe's secure page.", "Copy your licence key from the thank-you page.", "In Photo Clinic, click the licence button at the top, choose Enter licence key, and paste it."], "steps"),
+ cta())
+page("buy.html", "Buy Photo Clinic", "Photo Clinic is a one-time US$19.99 payment with no subscription. Try it free first; your licence key appears as soon as you pay.", b, "buy.html")
+
+b = '<p class="crumb"><a href="index.html">&larr; Photo Clinic</a></p><h1>That page is not here</h1><p class="lead">It may have moved. Try the <a href="index.html">home page</a>, <a href="tools.html">all tools</a> or the <a href="guides.html">guides</a>.</p>'
+page("404.html", "Page not found", "That page is not on photoclinic.org.", b, None)
+_f = OUT / "404.html"; _f.write_text(_f.read_text(encoding="utf-8").replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1), encoding="utf-8")
+
 import datetime
 _today = datetime.date.today().isoformat()
-_pages = ["", "story.html", "how-to-fix-google-takeout-metadata-mac.html", "google-takeout-dates-wrong.html", "google-takeout-json-files.html", "move-google-photos-to-apple-photos.html", "icloud-photos-stuck-syncing.html", "find-duplicate-photos-mac.html", "organise-photos-by-date-mac.html", "copy-icloud-drive-to-external-drive-mac.html", "download-google-drive-folder-mac.html", "photos-not-in-apple-photos.html", "find-damaged-photos-mac.html", "guides.html", "why-icloud-drive-copy-sizes-do-not-match.html", "whats-in-a-google-takeout-and-how-to-check-it.html", "apple-photos-cannot-import-and-duplicate-messages.html", "how-to-tell-if-photos-are-duplicates.html", "photo-dates-and-time-zones-explained.html", "about.html", "contact.html", "editorial-policy.html", "tools.html", "fix-takeout.html", "monitor.html", "problems.html", "tidy.html", "old-libraries.html", "apple-photos.html", "safety.html", "versions.html", "privacy.html"]
+_pages = ["", "features.html", "story.html", "how-to-fix-google-takeout-metadata-mac.html", "google-takeout-dates-wrong.html", "google-takeout-json-files.html", "move-google-photos-to-apple-photos.html", "icloud-photos-stuck-syncing.html", "find-duplicate-photos-mac.html", "organise-photos-by-date-mac.html", "copy-icloud-drive-to-external-drive-mac.html", "download-google-drive-folder-mac.html", "photos-not-in-apple-photos.html", "find-damaged-photos-mac.html", "guides.html", "why-icloud-drive-copy-sizes-do-not-match.html", "whats-in-a-google-takeout-and-how-to-check-it.html", "apple-photos-cannot-import-and-duplicate-messages.html", "how-to-tell-if-photos-are-duplicates.html", "photo-dates-and-time-zones-explained.html", "about.html", "buy.html", "contact.html", "editorial-policy.html", "tools.html", "fix-takeout.html", "monitor.html", "problems.html", "tidy.html", "old-libraries.html", "apple-photos.html", "safety.html", "versions.html", "privacy.html"]
 import hashlib, json as _json
 _lm_file = pathlib.Path(__file__).resolve().parent / "lastmod.json"
 try:
@@ -1598,5 +1780,5 @@ _lm_file.write_text(_json.dumps(_lm, indent=0, sort_keys=True), encoding="utf-8"
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join("<url><loc>%s%s</loc><lastmod>%s</lastmod></url>\n" % (SITE, p, _dates[p]) for p in _pages) + "</urlset>\n", encoding="utf-8")
 (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n" % SITE, encoding="utf-8")
 (OUT / "ads.txt").write_text("google.com, pub-4156851882993001, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
-(OUT / "style.css").write_text(CSS, encoding="utf-8")
+(OUT / "style.css").write_text(CSS + HOME_CSS, encoding="utf-8")
 print("built")
