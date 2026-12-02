@@ -1025,9 +1025,12 @@ def release(ver, date, tag, note, items, latest=False):
     return '<section class="rel" id="v%s"><div class="relhead"><h2>%s%s</h2><span class="reldate">%s</span></div><p class="sub">%s</p>%s<p><a href="https://github.com/daviddef/photoclinic-releases/releases/download/%s/PhotoClinic-%s-arm64.dmg">Download %s</a></p></section>' % (ver, ver, badge, date, note, items, tag, ver, ver)
 
 b = head("Versions", "What is new in each version", "Every release, newest first. The app tells you when an update is ready, so you never have to check.")
+b += release("1.1.20", "3 December 2026", "v1.1.20", "Plan screen: chosen cards replay when you point at them, and nothing is cut off.", ticks([
+  "<b>Chosen cards animate again:</b> point at one and it plays from before to after, then settles on the result.",
+  "<b>Nothing cut off:</b> the tick sits on the card's corner instead of over the picture, and the picture text is a little smaller so every pill fits."]), latest=True)
 b += release("1.1.19", "3 December 2026", "v1.1.19", "Plan screen: deleted items show as a faded ghost, and labels stay clear of the tick.", ticks([
   "<b>Deletes read clearly:</b> a chosen delete card shows the item faded and struck through, instead of an empty frame.",
-  "<b>Labels stay clear of the tick</b> on chosen cards, shortening the file name if the card is narrow."]), latest=True)
+  "<b>Labels stay clear of the tick</b> on chosen cards, shortening the file name if the card is narrow."]), latest=False)
 b += release("1.1.18", "2 December 2026", "v1.1.18", "Plan screen: a chosen card shows its result.", ticks([
   "<b>See what you signed up for:</b> once you choose a card, its picture stays on the <b>after</b> state, for example the new date, place or paired file. Cards you have not chosen still show the before state and play when you point at them."]), latest=False)
 b += release("1.1.17", "2 December 2026", "v1.1.17", "Plan screen: fewer settings at once, steps coloured the same everywhere.", ticks([
