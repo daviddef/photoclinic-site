@@ -1025,10 +1025,17 @@ def release(ver, date, tag, note, items, latest=False):
     return '<section class="rel" id="v%s"><div class="relhead"><h2>%s%s</h2><span class="reldate">%s</span></div><p class="sub">%s</p>%s<p><a href="https://github.com/daviddef/photoclinic-releases/releases/download/%s/PhotoClinic-%s-arm64.dmg">Download %s</a></p></section>' % (ver, ver, badge, date, note, items, tag, ver, ver)
 
 b = head("Versions", "What is new in each version", "Every release, newest first. The app tells you when an update is ready, so you never have to check.")
+b += release("1.1.17", "2 December 2026", "v1.1.17", "Plan screen: fewer settings at once, steps coloured the same everywhere.", ticks([
+  "<b>Only what matters:</b> each step shows its main settings. Advanced ones sit behind <b>More settings</b>, and appear by themselves once you change them.",
+  "<b>One line of advice</b> at the top of every step says what it does and what it changes.",
+  "<b>Lighter cards:</b> sentences show on the chosen card or when you point at one, and cards no longer stretch to match their neighbours.",
+  "<b>Same colour for the same kind of step</b> in Playful and Lumen. Play and preview buttons now sit in each step's header, next to the i button.",
+  "<b>Sliders</b> for video quality, batch size and how sure to be about missing dates; <b>Recommended</b> can be switched off; <b>How much may change</b> moved into Target.",
+  "<b>Plan understands</b> questions such as are any syncs running to iCloud. Animations play only when you point at a card."]), latest=True)
 b += release("1.1.16", "2 December 2026", "v1.1.16", "Lumen: Home tiles and result tiles restyled.", ticks([
   "<b>Home tiles in Lumen:</b> flat cards instead of bright blocks, with each picture in a small badge tinted with the tile's own colour. The picture no longer bobs, a short stripe at the top stretches across when you point at a tile, and tiles in a row are the same height.",
   "<b>Result tiles in Lumen:</b> the count boxes on Health and on results screens are flat, with a short stripe on top and plain labels.",
-  "Playful is unchanged."]), latest=True)
+  "Playful is unchanged."]), latest=False)
 b += release("1.1.15", "1 December 2026", "v1.1.15", "Lumen: a second look, with movement, that you can choose from the menu.", ticks([
   "<b>Two looks:</b> open the menu and choose <b>Look</b>. <b>Playful</b> stays the default; <b>Lumen</b> has plain surfaces, one blue for main buttons and a colour for each step.",
   "<b>Plan in Lumen:</b> your choices sit above the box, each step's switch sits above its card, and examples type themselves into the empty box.",
