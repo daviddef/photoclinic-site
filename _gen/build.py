@@ -1025,9 +1025,12 @@ def release(ver, date, tag, note, items, latest=False):
     return '<section class="rel" id="v%s"><div class="relhead"><h2>%s%s</h2><span class="reldate">%s</span></div><p class="sub">%s</p>%s<p><a href="https://github.com/daviddef/photoclinic-releases/releases/download/%s/PhotoClinic-%s-arm64.dmg">Download %s</a></p></section>' % (ver, ver, badge, date, note, items, tag, ver, ver)
 
 b = head("Versions", "What is new in each version", "Every release, newest first. The app tells you when an update is ready, so you never have to check.")
+b += release("1.1.21", "3 December 2026", "v1.1.21", "Plan screen: your taps fold into one line, and warnings sit beside the request.", ticks([
+  "<b>Your taps, folded:</b> one line says how many changes you made, with a small coloured count for each step. Open it to see them grouped by step and undo any one.",
+  "<b>Warnings beside the request:</b> when part of a request is not understood, a small <b>!</b> sits next to it with the explanation on hover, instead of a banner."]), latest=True)
 b += release("1.1.20", "3 December 2026", "v1.1.20", "Plan screen: chosen cards replay when you point at them, and nothing is cut off.", ticks([
   "<b>Chosen cards animate again:</b> point at one and it plays from before to after, then settles on the result.",
-  "<b>Nothing cut off:</b> the tick sits on the card's corner instead of over the picture, and the picture text is a little smaller so every pill fits."]), latest=True)
+  "<b>Nothing cut off:</b> the tick sits on the card's corner instead of over the picture, and the picture text is a little smaller so every pill fits."]), latest=False)
 b += release("1.1.19", "3 December 2026", "v1.1.19", "Plan screen: deleted items show as a faded ghost, and labels stay clear of the tick.", ticks([
   "<b>Deletes read clearly:</b> a chosen delete card shows the item faded and struck through, instead of an empty frame.",
   "<b>Labels stay clear of the tick</b> on chosen cards, shortening the file name if the card is narrow."]), latest=False)
