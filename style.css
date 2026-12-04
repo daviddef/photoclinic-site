@@ -139,6 +139,10 @@ main:has(>.homewide){max-width:1120px}
 .plan ul{margin:0 0 18px;padding:0;list-style:none}
 .plan li{padding:5px 0 5px 24px;position:relative}
 .plan li:before{content:"\2713";position:absolute;left:0;color:var(--ok);font-weight:900}
+.say{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.say div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.say>div>b{display:block;font-size:17px;margin-bottom:6px}
+.say>div>span{color:var(--mute);font-size:15.5px;display:block}
 .safe4{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
 .safe4 div{border-top:3px solid var(--acc);padding:12px 2px 0}
 .safe4 b{display:block;font-size:18px;margin-bottom:4px}
